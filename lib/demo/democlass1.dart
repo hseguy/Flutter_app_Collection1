@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 class democlass1 extends StatefulWidget{
+  const democlass1({super.key});
+
   @override
   State<StatefulWidget> createState() {
    return democlass1State();
@@ -21,7 +23,7 @@ class democlass1State extends State<democlass1>{
             border: Border.all(color: Colors.black),
             borderRadius: BorderRadius.circular(50),
           ),
-          child: Row(
+          child: const Row(
             children: [
               Icon(Icons.person,color: Colors.white,size: 25,),
               Text("demo class pcps")
@@ -30,7 +32,7 @@ class democlass1State extends State<democlass1>{
         ),
         Container(
           child: Text(title,style:
-          TextStyle(fontSize: 15,fontWeight: FontWeight.bold),),
+          const TextStyle(fontSize: 15,fontWeight: FontWeight.bold),),
         )
       ],
     );

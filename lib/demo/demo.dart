@@ -2,6 +2,8 @@
 import 'package:flutter/material.dart';
 
 class democlass extends StatefulWidget{
+  const democlass({super.key});
+
   @override
   State<StatefulWidget> createState() {
  return democlassState();
@@ -25,7 +27,7 @@ class democlassState extends State<democlass>{
           ),
           child:  Center(
             child: Text(text,
-              style: TextStyle(
+              style: const TextStyle(
                   color: Colors.white,
                   fontSize: 15,
                   fontWeight: FontWeight.bold

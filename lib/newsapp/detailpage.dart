@@ -1,5 +1,11 @@
+import 'package:demopcps/core/static.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
+
+import '../api/newsapicall.dart';
+import '../model/newsapimodel.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:intl/intl.dart';
+
 
 class detailPage extends StatefulWidget {
   const detailPage({super.key});
@@ -10,17 +16,18 @@ class detailPage extends StatefulWidget {
 
 class _detailPageState extends State<detailPage> {
 
-  verticalCard (size, heading, date, actionbutton){
+  verticalCard (size, heading, date, actionbutton, String url,Articles article){
     return GestureDetector(
       onTap: (){
+        staticfile.clickedarticle = article;
         Navigator.of(context).push(
           MaterialPageRoute<void>(
-            builder: (context) => detailPage(),
+            builder: (context) => const detailPage(),
           ),
         );
       },
       child: Container(
-        margin: EdgeInsets.only(left: 15,top: 15),
+        margin: const EdgeInsets.only(left: 15,top: 15),
         child: Row(
           children: [
             Stack(
@@ -29,43 +36,53 @@ class _detailPageState extends State<detailPage> {
                   height: 100,
                   width: 150,
                   decoration: BoxDecoration(
-                      color: Colors.green,
+                      color: Colors.black26,
                       borderRadius: BorderRadius.circular(15)
                   ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(15),
+                    child: Image.network(url ,fit: BoxFit.cover,),
+                  ),
                 ),
-                Positioned(
+                const Positioned(
                     left: 50,
                     top: 25,
                     child: Icon(Icons.play_circle,color: Colors.white,size: 40,))
               ],
             ),
-            SizedBox(width: 10,),
+            const SizedBox(width: 10,),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
+                SizedBox(
                   width: size.width/2,
                   child: Text(heading,
-                    style: TextStyle(color: Colors.black,
+                    style: const TextStyle(color: Colors.black,
                         fontWeight: FontWeight.bold,fontSize: 20),
                     overflow: TextOverflow.visible
                     ,maxLines: 2,),
                 ),
-                SizedBox(height: 15,),
+                const SizedBox(height: 15,),
                 Row(
                   children: [
                     Container(
-                      padding: EdgeInsets.only(left: 15,right: 15,top: 10,bottom: 10),
+                      width: 100,
+                      padding: const EdgeInsets.only(left: 15,right: 15,top: 10,bottom: 10),
                       decoration: BoxDecoration(color: Colors.red,
                           borderRadius: BorderRadius.circular(15)),
-                      child:  Text(actionbutton,
-                        style: TextStyle(color: Colors.white,
-                            fontWeight: FontWeight.bold,fontSize: 12),),
+                      child:  Center(
+                        child: Text(actionbutton,
+                          style: const TextStyle(color: Colors.white,
+                              fontWeight: FontWeight.bold,fontSize: 12),maxLines: 1,),
+                      ),
                     ),
-                    SizedBox(width: 15,),
-                    Text(date,
-                      style: TextStyle(color: Colors.black,
-                          fontWeight: FontWeight.bold,fontSize: 12),),
+                    const SizedBox(width: 15,),
+                    SizedBox(
+                      width: 60,
+                      child: Text(date,
+                        style: const TextStyle(color: Colors.black,
+                            fontWeight: FontWeight.bold,fontSize: 12),maxLines: 1,),
+                    ),
                   ],
                 )
 
@@ -83,12 +100,14 @@ class _detailPageState extends State<detailPage> {
       children: [
         Stack(
           children: [
+            Image.network(staticfile.clickedarticle!.urlToImage!,fit:BoxFit.fill,height: size.height/3.5,),
             Container(
-              color: Colors.green,
-              height: size.height/3,
+              color: Colors.black26,
+              height: size.height/3.5,
               width: size.width,
-              child: Icon(Icons.play_circle,size: 55,
+              child: const Icon(Icons.play_circle,size: 55,
                 color: Colors.white,),
+
             ),
             Positioned(
                 left: 20,top: 15
@@ -96,22 +115,42 @@ class _detailPageState extends State<detailPage> {
               onTap: (){
                 Navigator.pop(context);
               },
-              child: Icon(Icons.arrow_back,color: Colors.white,
+              child: const Icon(Icons.arrow_back,color: Colors.white,
                 size: 25,),
             )),
+            // Positioned(
+            //     right: 20,top: 15
+            //     ,child: Container(
+            //       child: Icon(Icons.share,
+            //                     color: Colors.white,size: 25,),
+            //     )),
             Positioned(
-                right: 20,top: 15
-                ,child: Icon(Icons.share,
-              color: Colors.white,size: 25,)),
+              right: 20,
+              top: 15,
+              child: GestureDetector(
+                onTap: () {
+                  Share.share(
+                    staticfile.clickedarticle!.urlToImage ?? 'https://example.com',
+                  );
+                },
+
+                  child: const Icon(
+                    Icons.share,
+                    color: Colors.white,
+                    size: 25,
+                  ),
+
+              ),
+            ),
+
 
           ],
         ),
         Container(
-          padding: EdgeInsets.all(15),
+          padding: const EdgeInsets.all(15),
           child: Text(
-            "This is the class before dashain and we are "
-                "creating a news app and we are creating it".toUpperCase()
-            ,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 20)
+           staticfile.clickedarticle!.title!.toUpperCase()
+            ,style: const TextStyle(fontWeight: FontWeight.bold,fontSize: 20)
             ,maxLines: 2,overflow: TextOverflow.ellipsis,),
         ),
         Padding(
@@ -119,58 +158,92 @@ class _detailPageState extends State<detailPage> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text("Author Name"),
-              Text("sept 25, 2025")
+              Text(staticfile.clickedarticle!.author!),
+              Text(DateFormat('yyyy-MM-dd – kk:mm').format(DateTime.parse(staticfile.clickedarticle!.publishedAt!)))
+
+
+
             ],
           ),
         ),
         Container(
-          padding: EdgeInsets.all(15),
+          padding: const EdgeInsets.all(15),
           child: Text(
-            "This is the class before dashain and we are "
-                "creating a news app and we are creating it "
-                "This is the class before dashain and we are "
-                "creating a news app and we are creating it"
-                "This is the class before dashain and we are "
-                "creating a news app and we are creating it"
-                "This is the class before dashain and we are "
-                "creating a news app and we are creating it"
-                "This is the class before dashain and we are "
-                "creating a news app and we are creating it"
-                "This is the class before dashain and we are "
-                "creating a news app and we are creating it"
-            ,style: TextStyle(fontWeight: FontWeight.normal,fontSize: 12)
+           staticfile.clickedarticle!.description!
+            ,style: const TextStyle(fontWeight: FontWeight.normal,fontSize: 12)
             ,maxLines: 5,overflow: TextOverflow.ellipsis,),
         ),
       ],
     );
   }
 
+  Future<newsapi?>? _futurenewsapidata ;
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    apicall();
+  }
+  apicall(){
+    _futurenewsapidata =  (newsapicall().getnewsapidata());
+  }
   @override
   Widget build(BuildContext context) {
     var size = MediaQuery.of(context).size;
     return Scaffold(
-      body: Container(
+      body: SizedBox(
         height: size.height,
         child: SingleChildScrollView(
           child: Column(
             children: [
-              SizedBox(height: 40,),
+              const SizedBox(height: 40,),
+              
               headerCard(size),
-              verticalCard(size, "This is sunday and today is holiday", "25th Sept 2025"
-                  , "www.pcps.com"),
-              verticalCard(size, "This is sunday and today is holiday", "25th Sept 2025"
-                  , "www.pcps.com"),
-              verticalCard(size, "This is sunday and today is holiday", "25th Sept 2025"
-                  , "www.pcps.com"),
-              verticalCard(size, "This is sunday and today is holiday", "25th Sept 2025"
-                  , "www.pcps.com"),
-              verticalCard(size, "This is sunday and today is holiday", "25th Sept 2025"
-                  , "www.pcps.com"),
-              verticalCard(size, "This is sunday and today is holiday", "25th Sept 2025"
-                  , "www.pcps.com"),
-              verticalCard(size, "This is sunday and today is holiday", "25th Sept 2025"
-                  , "www.pcps.com")
+              FutureBuilder(
+                  future: _futurenewsapidata,
+                  builder: (context, AsyncSnapshot<newsapi?> snapshot) {
+                    switch (snapshot.connectionState) {
+                      case ConnectionState.none:
+                      case ConnectionState.active:
+                      case ConnectionState.waiting:
+                      case ConnectionState.done:
+                        if (snapshot.hasData) {
+                          //get data
+                          newsapi? data = snapshot.data;
+                          List<Articles>? articledata = data!.articles!;
+                          return SizedBox(
+                            height: size.height/1.4,
+                            child: ListView.builder(
+                                scrollDirection: Axis.vertical,
+                                padding: EdgeInsets.zero,
+                                itemCount: articledata.length,
+                                itemBuilder: (BuildContext context, int index) {
+                                  return verticalCard(size,
+                                      articledata[index].title,
+                                      articledata[index].publishedAt
+                                      , articledata[index].source!.name!,
+                                      articledata[index].urlToImage!,
+                                      articledata[index]
+                                  );
+                                }
+                            ),
+                          );
+                          //       return SingleChildScrollView(
+                          //       scrollDirection: Axis.horizontal,
+                          //       child: Row(
+                          // children: [
+                          // horizontalCard(size, "This is the best news", "10th Sept 2025"),
+                          // horizontalCard(size, "PCPS day", "5th Sept 2025"),
+                          // horizontalCard(size, "Dashian in near", "1st Sept 2025"),
+                          // horizontalCard(size, "This is the best news", "12th Sept 2025"),
+                          // ],
+                          // ),
+                          // );
+                        }
+                    }
+                    // By default, show a loading spinner
+                    return const Center(child: CircularProgressIndicator());
+                  }),
             ],
           ),
         ),

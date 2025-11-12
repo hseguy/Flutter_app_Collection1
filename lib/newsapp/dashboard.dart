@@ -3,6 +3,8 @@ import 'package:demopcps/model/newsapimodel.dart';
 import 'package:demopcps/newsapp/detailpage.dart';
 import 'package:flutter/material.dart';
 
+import '../core/static.dart';
+
 class dashboard extends StatefulWidget {
   const dashboard({super.key});
 
@@ -12,17 +14,18 @@ class dashboard extends StatefulWidget {
 
 class _dashboardState extends State<dashboard> {
 
-  verticalCard (size, heading, date, actionbutton, String url){
+  verticalCard (size, heading, date, actionbutton, String url,Articles article){
     return GestureDetector(
       onTap: (){
+        staticfile.clickedarticle = article;
         Navigator.of(context).push(
           MaterialPageRoute<void>(
-            builder: (context) => detailPage(),
+            builder: (context) => const detailPage(),
           ),
         );
       },
       child: Container(
-        margin: EdgeInsets.only(left: 15,top: 15),
+        margin: const EdgeInsets.only(left: 15,top: 15),
         child: Row(
           children: [
             Stack(
@@ -39,43 +42,43 @@ class _dashboardState extends State<dashboard> {
                   child: Image.network(url ,fit: BoxFit.cover,),
                   ),
                 ),
-                Positioned(
+                const Positioned(
                     left: 50,
                     top: 25,
                     child: Icon(Icons.play_circle,color: Colors.white,size: 40,))
               ],
             ),
-            SizedBox(width: 10,),
+            const SizedBox(width: 10,),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
+                SizedBox(
                   width: size.width/2,
                   child: Text(heading,
-                    style: TextStyle(color: Colors.black,
+                    style: const TextStyle(color: Colors.black,
                         fontWeight: FontWeight.bold,fontSize: 20),
                     overflow: TextOverflow.visible
                     ,maxLines: 2,),
                 ),
-                SizedBox(height: 15,),
+                const SizedBox(height: 15,),
                 Row(
                   children: [
                     Container(
                       width: 100,
-                      padding: EdgeInsets.only(left: 15,right: 15,top: 10,bottom: 10),
+                      padding: const EdgeInsets.only(left: 15,right: 15,top: 10,bottom: 10),
                       decoration: BoxDecoration(color: Colors.red,
                           borderRadius: BorderRadius.circular(15)),
                       child:  Center(
                         child: Text(actionbutton,
-                          style: TextStyle(color: Colors.white,
+                          style: const TextStyle(color: Colors.white,
                               fontWeight: FontWeight.bold,fontSize: 12),maxLines: 1,),
                       ),
                     ),
-                    SizedBox(width: 15,),
-                    Container(
+                    const SizedBox(width: 15,),
+                    SizedBox(
                       width: 60,
                       child: Text(date,
-                        style: TextStyle(color: Colors.black,
+                        style: const TextStyle(color: Colors.black,
                             fontWeight: FontWeight.bold,fontSize: 12),maxLines: 1,),
                     ),
                   ],
@@ -96,7 +99,7 @@ class _dashboardState extends State<dashboard> {
       Container(
         height: size.height/5,
         width: size.width/1.5,
-        margin: EdgeInsets.only(left: 10),
+        margin: const EdgeInsets.only(left: 10),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(15),
             color: Colors.black26
@@ -112,15 +115,15 @@ class _dashboardState extends State<dashboard> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(heading,
-              style: TextStyle(color: Colors.white,
+              style: const TextStyle(color: Colors.white,
                   fontWeight: FontWeight.bold,fontSize: 16),),
-            Text(date,
-              style: TextStyle(color: Colors.white,
+            Text(date.split("T")[0].toString(),
+              style: const TextStyle(color: Colors.white,
                   fontSize: 14,fontWeight: FontWeight.normal),)
           ],
         ),
       ),
-      Positioned(
+      const Positioned(
           right: 15,
           bottom: 15,
           child: Icon(Icons.play_circle,color: Colors.white,size: 30,)
@@ -145,7 +148,7 @@ class _dashboardState extends State<dashboard> {
       //appBar: ,
       body: Column(
         children: [
-          SizedBox(height: 60,),
+          const SizedBox(height: 60,),
           //future builder with switch case for horizontal list
           FutureBuilder(
               future: _futurenewsapidata,
@@ -159,7 +162,7 @@ class _dashboardState extends State<dashboard> {
                       //get data
                       newsapi? data = snapshot.data;
                       List<Articles>? articledata = data!.articles!;
-                      return Container(
+                      return SizedBox(
                         height: size.height/5,
                         child: ListView.builder(
                             scrollDirection: Axis.horizontal,
@@ -204,7 +207,7 @@ class _dashboardState extends State<dashboard> {
                       //get data
                       newsapi? data = snapshot.data;
                       List<Articles>? articledata = data!.articles!;
-                      return Container(
+                      return SizedBox(
                         height: size.height/1.4,
                         child: ListView.builder(
                             scrollDirection: Axis.vertical,
@@ -215,7 +218,8 @@ class _dashboardState extends State<dashboard> {
                                   articledata[index].title,
                                  articledata[index].publishedAt
                                   , articledata[index].source!.name!,
-                               articledata[index].urlToImage!
+                               articledata[index].urlToImage!,
+                                articledata[index]
                               );
                             }
                         ),

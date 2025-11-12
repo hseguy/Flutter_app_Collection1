@@ -1,7 +1,8 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class DemoA extends StatefulWidget{
+  const DemoA({super.key});
+
   @override
   State<StatefulWidget> createState() {
     return DemoAState();
@@ -17,7 +18,7 @@ class DemoAState extends State<DemoA>{
         Container(
           height: size.height/5,
           width: size.width/1.5,
-          margin: EdgeInsets.only(top: 15),
+          margin: const EdgeInsets.only(top: 15),
           decoration: BoxDecoration(
               color: Colors.green,
               borderRadius: BorderRadius.circular(50),
@@ -27,8 +28,8 @@ class DemoAState extends State<DemoA>{
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.person,color: Colors.white,size: 25,),
-              Text(text,style: TextStyle(color: Colors.white
+              const Icon(Icons.person,color: Colors.white,size: 25,),
+              Text(text,style: const TextStyle(color: Colors.white
                   ,fontSize: 15,fontWeight: FontWeight.bold),)
             ],
           ),

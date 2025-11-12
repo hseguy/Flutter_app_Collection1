@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 class democlass2 extends StatefulWidget{
+  const democlass2({super.key});
+
   @override
   State<StatefulWidget> createState() {
     return democlass2State();
@@ -25,8 +27,8 @@ class democlass2State extends State<democlass2>{
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Icon(Icons.people,color: Colors.white,size: 50,),
-              Text(title,style: TextStyle(color: Colors.white,
+              const Icon(Icons.people,color: Colors.white,size: 50,),
+              Text(title,style: const TextStyle(color: Colors.white,
                   fontWeight: FontWeight.bold,fontSize: 15),)
             ],
           ),
@@ -46,11 +48,11 @@ class democlass2State extends State<democlass2>{
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
          demofunc(size, "row1"),
-         SizedBox(
+         const SizedBox(
            height: 10,
          ),
          demofunc(size, "row2"),
-          SizedBox(
+          const SizedBox(
             height: 10,
           ),
           demofunc(size, "row2")
